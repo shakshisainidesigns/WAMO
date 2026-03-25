@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAMO - Where Ambition Meets Opportunity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="particle-bg" id="particleBg" aria-hidden="true"></div>
+
+  <!-- Landing -->
+  <div id="landing" class="page active">
+    <nav class="glass-nav">
+      <div class="nav-brand">
+        <span class="logo-glow">WAMO</span>
+        <span class="tagline">WHERE AMBITION MEETS OPPORTUNITY</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" type="button" onclick="openLogin()">Login</button>
+        <button class="btn-primary" type="button" onclick="openLogin()">Get Started</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">AI-Powered Placement Platform</div>
+        <h1 class="hero-title">
+          <span class="gradient-text">Where Ambition</span><br/>
+          <span class="gradient-text">Meets Opportunity</span>
+        </h1>
+        <p class="hero-subtitle">
+          A modern placement management experience for universities—designed with secure workflows,
+          smart tracking, and role-based access.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-hero glow-cyan" type="button" onclick="openLogin('student')">
+            <span class="feature-icon" style="margin:0;width:36px;height:36px;border-radius:12px;">S</span>
+            Launch as Student
+          </button>
+          <button class="btn-hero glow-indigo" type="button" onclick="openLogin('company')">
+            <span class="feature-icon" style="margin:0;width:36px;height:36px;border-radius:12px;background:rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.24);color:rgba(99,102,241,0.95);">C</span>
+            Hire Talent
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="ai-illustration" aria-hidden="true">
+          <div class="ai-panel">
+            <div class="ai-line" style="width: 92%;"></div>
+            <div class="ai-line" style="width: 76%;"></div>
+            <div class="ai-line" style="width: 86%;"></div>
+            <div class="ai-pill-row">
+              <span class="ai-pill cyan">match()</span>
+              <span class="ai-pill indigo">track()</span>
+              <span class="ai-pill purple">secure()</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <h2 class="section-title">Smart Features</h2>
+      <div class="feature-grid">
+        <article class="feature-card glass">
+          <div class="feature-icon">AI</div>
+          <h3>AI Eligibility Matching</h3>
+          <p>Intelligent eligibility checks that help students and recruiters focus on the right opportunities.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">AT</div>
+          <h3>Smart Application Tracking</h3>
+          <p>ATS-style stage tracking to keep every application transparent, organized, and actionable.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">DA</div>
+          <h3>Placement Drive Automation</h3>
+          <p>Streamlined drive management—setup, scheduling, and coordination with less manual work.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">RT</div>
+          <h3>Real-time Notifications</h3>
+          <p>Timely updates for students and companies, so important changes never get missed.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">II</div>
+          <h3>Company-wise Interview Intelligence</h3>
+          <p>Role and company insights to prepare better—patterns, focus areas, and expectations.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">AN</div>
+          <h3>Analytics & Predictive Reports</h3>
+          <p>Data-driven dashboards for placement cells to understand trends and improve outcomes.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">DV</div>
+          <h3>Secure Document Vault</h3>
+          <p>Centralize marksheets and credentials in a secure vault with clean upload and access flows.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon">RB</div>
+          <h3>Role-Based Access Control</h3>
+          <p>Clear permissions for students, companies, and admins—securely separated experiences.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div id="studentDashboard" class="page">
+    <div class="dash-wrap">
+      <aside class="sidebar glass">
+        <div class="sidebar-header">
+          <span class="logo-glow" style="font-size:1.35rem;">WAMO</span>
+          <div class="tagline" style="letter-spacing:0.12em;margin-top:0.25rem;">STUDENT</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" data-student-view="home">Dashboard</a>
+          <a class="nav-item" data-student-view="profile">My Profile</a>
+          <a class="nav-item" data-student-view="documents">Documents</a>
+          <a class="nav-item logout" onclick="logout()">Logout</a>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <header class="dash-header">
+          <div>
+            <h1>Welcome, <span id="studentNameLabel">Student</span></h1>
+            <p class="muted">Your AI-enabled placement workspace</p>
+          </div>
+          <button class="btn-ghost" type="button" onclick="goLanding()">Back to Home</button>
+        </header>
+
+        <section id="studentViewHome" class="panel glass">
+          <h2>Dashboard</h2>
+          <p class="muted" style="margin-bottom:1.25rem;">Your placement overview and activity at a glance.</p>
+
+          <div id="dashboardStats" class="dash-stats">
+            <div class="stat-card glass" data-stat="profile">
+              <div class="stat-value" id="statProfileCompletion">—</div>
+              <div class="stat-label">Profile Completion</div>
+            </div>
+            <div class="stat-card glass" data-stat="opportunities">
+              <div class="stat-value" id="statTotalOpportunities">—</div>
+              <div class="stat-label">Total Opportunities</div>
+            </div>
+            <div class="stat-card glass" data-stat="active">
+              <div class="stat-value" id="statActiveApplications">—</div>
+              <div class="stat-label">Active Applications</div>
+            </div>
+            <div class="stat-card glass" data-stat="interviews">
+              <div class="stat-value" id="statUpcomingInterviews">—</div>
+              <div class="stat-label">Upcoming Interviews</div>
+            </div>
+            <div class="stat-card glass" data-stat="offers">
+              <div class="stat-value" id="statSelectionStatus">—</div>
+              <div class="stat-label">Selection Status (Offers)</div>
+            </div>
+          </div>
+
+          <div class="dash-list-title">Application Progress</div>
+          <div id="applicationProgressStepper" class="progress-stepper">
+            <div class="progress-step" data-step="applied"><span class="step-count" id="stepApplied">0</span>Applied</div>
+            <div class="progress-step" data-step="shortlisted"><span class="step-count" id="stepShortlisted">0</span>Shortlisted</div>
+            <div class="progress-step" data-step="assessment"><span class="step-count" id="stepAssessment">0</span>Assessment</div>
+            <div class="progress-step" data-step="interview"><span class="step-count" id="stepInterview">0</span>Interview</div>
+            <div class="progress-step" data-step="offer"><span class="step-count" id="stepOffer">0</span>Offer</div>
+            <div class="progress-step" data-step="selected"><span class="step-count" id="stepSelected">0</span>Selected</div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div>
+              <div class="dash-list-title">Recent Applications</div>
+              <div id="recentApplicationsList"></div>
+            </div>
+            <div>
+              <div class="dash-list-title">Upcoming Interviews</div>
+              <div id="upcomingInterviewsList"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <div class="dash-list-title">AI Recommendations</div>
+            <div id="aiRecommendationsList"></div>
+          </div>
+        </section>
+
+        <section id="studentViewProfile" class="panel glass" style="display:none;">
+          <h2>My Profile</h2>
+          <p class="muted">Name</p>
+          <p id="studentProfileName" style="font-weight:650;margin-bottom:0.75rem;">—</p>
+          <p class="muted">Email</p>
+          <p id="studentProfileEmail" style="font-weight:650;">—</p>
+          <div class="inline-actions">
+            <button class="btn-primary" type="button" onclick="openEnhanceProfile()">Enhance Profile</button>
+          </div>
+        </section>
+
+        <section id="studentViewDocuments" class="panel glass" style="display:none;">
+          <h2>Document Vault</h2>
+          <p>Upload PDFs here (demo only—files are not persisted to a server).</p>
+          <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+            <input id="docInput" type="file" accept="application/pdf,.pdf" />
+            <button class="btn-primary" type="button" onclick="addDoc()">Add</button>
+            <span class="muted" id="docCountLabel"></span>
+          </div>
+          <div id="docList" style="margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Company Dashboard -->
+  <div id="companyDashboard" class="page">
+    <div class="dash-wrap">
+      <aside class="sidebar glass">
+        <div class="sidebar-header">
+          <span class="logo-glow" style="font-size:1.35rem;">WAMO</span>
+          <div class="tagline" style="letter-spacing:0.12em;margin-top:0.25rem;">COMPANY</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" data-company-view="home">Dashboard</a>
+          <a class="nav-item" data-company-view="criteria">Hiring Criteria</a>
+          <a class="nav-item logout" onclick="logout()">Logout</a>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <header class="dash-header">
+          <div>
+            <h1>Welcome, <span id="companyNameLabel">Recruiter</span></h1>
+            <p class="muted">Publish opportunities and manage talent pool</p>
+          </div>
+          <button class="btn-ghost" type="button" onclick="goLanding()">Back to Home</button>
+        </header>
+
+        <section id="companyViewHome" class="panel glass">
+          <h2>Company Dashboard</h2>
+          <p class="muted" style="margin-bottom:1.25rem;">Overview of your openings, applications, and candidates.</p>
+
+          <div id="companyDashboardStats" class="company-dash-stats dash-stats">
+            <div class="stat-card glass"><div class="stat-value" id="companyStatOpenings">0</div><div class="stat-label">Active Openings</div></div>
+            <div class="stat-card glass"><div class="stat-value" id="companyStatApplications">0</div><div class="stat-label">Total Applications</div></div>
+            <div class="stat-card glass"><div class="stat-value" id="companyStatInterviews">0</div><div class="stat-label">Scheduled Interviews</div></div>
+            <div class="stat-card glass"><div class="stat-value" id="companyStatOffers">0</div><div class="stat-label">Offers Extended</div></div>
+          </div>
+
+          <div class="dash-list-title">Post New Opportunity</div>
+          <form id="postJobForm" class="post-job-form glass-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <input id="jobTitle" name="title" type="text" placeholder=" " required />
+                <label for="jobTitle">Job Title</label>
+              </div>
+              <div class="form-group">
+                <input id="jobDepartment" name="department" type="text" placeholder=" " />
+                <label for="jobDepartment">Department</label>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <input id="jobMinCgpa" name="min_cgpa" type="text" placeholder=" " />
+                <label for="jobMinCgpa">Minimum CGPA</label>
+              </div>
+              <div class="form-group">
+                <input id="jobSkills" name="required_skills" type="text" placeholder=" " />
+                <label for="jobSkills">Required Skills</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea id="jobDescription" name="description" rows="4" placeholder="Job description..." style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;resize:vertical;"></textarea>
+              <label for="jobDescription" style="position:static;display:block;margin-bottom:0.5rem;" class="muted">Job Description</label>
+            </div>
+            <button type="submit" class="btn-primary">Post Opportunity</button>
+          </form>
+
+          <div style="margin-top:2rem;">
+            <div class="dash-list-title">Talent Pool Analytics</div>
+            <div id="talentPoolTableWrap" class="talent-table-wrap">
+              <table class="talent-table" id="talentPoolTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                    <th>Skills</th>
+                    <th>Resume</th>
+                  </tr>
+                </thead>
+                <tbody id="talentPoolBody"></tbody>
+              </table>
+            </div>
+            <div id="talentPoolEmpty" class="empty-state" style="display:none;margin-top:1rem;">
+              <div class="empty-state-icon">👥</div>
+              No candidates have applied yet.
+            </div>
+          </div>
+        </section>
+
+        <section id="companyViewCriteria" class="panel glass" style="display:none;">
+          <h2>Hiring Criteria</h2>
+          <p class="muted">Click any company to view its full hiring criteria.</p>
+          <div id="criteriaList" class="criteria-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="page">
+    <div class="dash-wrap">
+      <aside class="sidebar glass">
+        <div class="sidebar-header">
+          <span class="logo-glow" style="font-size:1.35rem;">WAMO</span>
+          <div class="tagline" style="letter-spacing:0.12em;margin-top:0.25rem;">ADMIN</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" data-admin-view="home">Command Center</a>
+          <a class="nav-item" data-admin-view="analytics">Analytics</a>
+          <a class="nav-item logout" onclick="logout()">Logout</a>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <header class="dash-header">
+          <div>
+            <h1>Welcome, <span id="adminNameLabel">Admin</span></h1>
+            <p class="muted">Manage roles, drives, and reporting</p>
+          </div>
+          <button class="btn-ghost" type="button" onclick="goLanding()">Back to Home</button>
+        </header>
+
+        <section id="adminViewHome" class="panel glass">
+          <h2>AI Command Center</h2>
+          <p class="muted" style="margin-bottom:1.25rem;">Unified view of students, companies, drives, and placement health.</p>
+
+          <div id="adminDashboardStats" class="dash-stats">
+            <div class="stat-card glass" data-admin-stat="students">
+              <div class="stat-value" id="adminStatTotalStudents">0</div>
+              <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card glass" data-admin-stat="companies">
+              <div class="stat-value" id="adminStatPartnerCompanies">0</div>
+              <div class="stat-label">Partner Companies</div>
+            </div>
+            <div class="stat-card glass" data-admin-stat="placementRate">
+              <div class="stat-value" id="adminStatPlacementRate">0%</div>
+              <div class="stat-label">Placement Rate</div>
+            </div>
+            <div class="stat-card glass" data-admin-stat="drives">
+              <div class="stat-value" id="adminStatActiveDrives">0</div>
+              <div class="stat-label">Active Drives</div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2" style="margin-top:1.5rem;">
+            <div class="chart-card glass">
+              <div class="dash-list-title">Live Placement Metrics</div>
+              <p class="muted" style="margin-bottom:0.75rem;">Selections over time across all drives.</p>
+              <div id="livePlacementChart" class="mini-chart-area">
+                <div class="chart-empty" id="livePlacementChartEmpty">
+                  <div class="empty-state-icon">📈</div>
+                  <div>No placement data yet</div>
+                </div>
+                <svg id="livePlacementChartSvg" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+            <div class="chart-card glass">
+              <div class="dash-list-title">Company Engagement</div>
+              <p class="muted" style="margin-bottom:0.75rem;">How actively companies are posting and receiving applications.</p>
+              <div id="companyEngagementChart" class="mini-chart-area">
+                <div class="chart-empty" id="companyEngagementChartEmpty">
+                  <div class="empty-state-icon">🏢</div>
+                  <div>No company engagement yet</div>
+                </div>
+                <svg id="companyEngagementChartSvg" viewBox="0 0 100 40" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2" style="margin-top:1.5rem;">
+            <div class="chart-card glass">
+              <div class="dash-list-title">Branch-wise AI Placement</div>
+              <p class="muted" style="margin-bottom:0.75rem;">Selections by academic branch.</p>
+              <div id="branchPlacementChart" class="mini-chart-area">
+                <div class="chart-empty" id="branchPlacementChartEmpty">
+                  <div class="empty-state-icon">📊</div>
+                  <div>No placement distribution yet</div>
+                </div>
+                <svg id="branchPlacementChartSvg" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+            <div>
+              <div class="dash-grid-2" style="gap:1rem;">
+                <div class="stat-card glass" data-admin-stat="readiness">
+                  <div class="dash-list-title">Student Readiness Index</div>
+                  <div class="readiness-meter">
+                    <div class="readiness-value" id="adminStatReadinessIndex">0%</div>
+                    <div class="muted" style="font-size:0.8rem;">Based on aggregate CGPA</div>
+                  </div>
+                </div>
+                <div class="stat-card glass" data-admin-stat="offerAcceptance">
+                  <div class="dash-list-title">Offer Acceptance Rate</div>
+                  <div class="readiness-meter">
+                    <div class="readiness-value" id="adminStatOfferAcceptance">0%</div>
+                    <div class="muted" style="font-size:0.8rem;">Accepted offers vs total</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:1.5rem;">
+                <div class="dash-list-title">Recent Activity</div>
+                <div id="adminRecentActivity"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="adminViewAnalytics" class="panel glass" style="display:none;">
+          <h2>Analytics Deep Dive</h2>
+          <p class="muted" style="margin-bottom:1.25rem;">Explore students, companies, and placement journeys powering the above summary.</p>
+
+          <div class="dash-grid-2">
+            <div>
+              <div class="dash-list-title">Students</div>
+              <div id="adminStudentsList"></div>
+            </div>
+            <div>
+              <div class="dash-list-title">Partner Companies</div>
+              <div id="adminCompaniesList"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <div class="dash-list-title">Placement Outcomes</div>
+            <div id="adminPlacementsList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-content glass" onclick="event.stopPropagation()">
+      <button class="btn-close" type="button" onclick="closeLogin()" aria-label="Close">&times;</button>
+
+      <!-- Step 0: Role picker -->
+      <div id="loginStep0">
+        <h3 id="loginTitle">Continue as</h3>
+        <p class="modal-subtitle">Choose your role to continue</p>
+        <div class="role-options">
+          <button class="role-btn" type="button" onclick="selectRole('student')">
+            <span class="role-icon">S</span>
+            <span class="role-meta">
+              <span class="role-title">As a Student</span>
+              <span class="role-desc">Profile, documents, tracking</span>
+            </span>
+          </button>
+          <button class="role-btn" type="button" onclick="selectRole('company')">
+            <span class="role-icon" style="color:rgba(99,102,241,0.95);">C</span>
+            <span class="role-meta">
+              <span class="role-title">As a Company</span>
+              <span class="role-desc">Hiring criteria, opportunities</span>
+            </span>
+          </button>
+          <button class="role-btn" type="button" onclick="selectRole('admin')">
+            <span class="role-icon" style="color:rgba(139,92,246,0.95);">A</span>
+            <span class="role-meta">
+              <span class="role-title">As an Admin</span>
+              <span class="role-desc">Drives, roles, analytics</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1: Login form -->
+      <div id="loginStep1" style="display:none;">
+        <h3>Login</h3>
+        <p class="modal-subtitle">Enter your details to continue</p>
+        <div class="role-pill-row">
+          <span class="muted">ROLE</span>
+          <span class="role-pill" id="rolePill">—</span>
+          <button class="btn-ghost" type="button" style="padding:0.35rem 0.8rem;" onclick="showRolePicker()">Change</button>
+        </div>
+        <form class="glass-form" id="loginForm">
+          <div class="form-group">
+            <input id="loginName" type="text" placeholder=" " required />
+            <label for="loginName">Name</label>
+          </div>
+          <div class="form-group">
+            <input id="loginEmail" type="email" placeholder=" " required />
+            <label for="loginEmail">Email</label>
+          </div>
+          <div class="form-group">
+            <input id="loginPassword" type="password" placeholder=" " required />
+            <label for="loginPassword">Password</label>
+          </div>
+          <button class="btn-submit" type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Criteria Modal -->
+  <div class="modal" id="criteriaModal" role="dialog" aria-modal="true" aria-labelledby="criteriaModalTitle">
+    <div class="modal-content modal-lg glass" onclick="event.stopPropagation()">
+      <button class="btn-close" type="button" onclick="closeCompanyCriteria()" aria-label="Close">&times;</button>
+      <div class="criteria-header">
+        <div>
+          <div class="criteria-title-row">
+            <span id="criteriaModalLogoWrap" style="display:inline-flex;align-items:center;gap:0.6rem;">
+              <img id="criteriaModalLogo" class="company-logo" alt="" src="" referrerpolicy="no-referrer" style="width:28px;height:28px;" onerror="this.style.display='none'; document.getElementById('criteriaModalLogoFallback').style.display='inline-flex';">
+              <span id="criteriaModalLogoFallback" class="company-logo-fallback" aria-hidden="true" style="display:none;width:28px;height:28px;">?</span>
+            </span>
+            <h2 id="criteriaModalTitle">Company</h2>
+            <span class="criteria-jobs-pill" id="criteriaModalJobs">—</span>
+          </div>
+          <p class="muted" id="criteriaModalTagline" style="margin-top:0.35rem;">—</p>
+        </div>
+        <button class="btn-ghost" type="button" onclick="closeCompanyCriteria()">Close</button>
+      </div>
+      <div id="criteriaModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Enhance Profile Modal (Student) -->
+  <div class="modal" id="enhanceProfileModal" role="dialog" aria-modal="true" aria-labelledby="enhanceProfileTitle">
+    <div class="modal-content modal-lg glass" onclick="event.stopPropagation()">
+      <button class="btn-close" type="button" onclick="closeEnhanceProfile()" aria-label="Close">&times;</button>
+      <div class="criteria-header">
+        <div>
+          <div class="criteria-title-row">
+            <h2 id="enhanceProfileTitle">Enhance Profile</h2>
+            <span class="criteria-jobs-pill">Age must be 19–23</span>
+          </div>
+          <p class="muted" style="margin-top:0.35rem;">Complete your details to strengthen your placement profile.</p>
+        </div>
+        <button class="btn-ghost" type="button" onclick="closeEnhanceProfile()">Close</button>
+      </div>
+
+      <form id="enhanceProfileForm" class="glass-form">
+        <div class="form-section">
+          <h3>1. Basic Information 👤</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_fullName" name="fullName" type="text" placeholder=" " required />
+              <label for="ep_fullName">Full Name</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_dob" name="dob" type="date" placeholder=" " required />
+              <label for="ep_dob" style="top:0.85rem;transform:none;" class="muted">Date of Birth</label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_email" name="email" type="email" placeholder=" " required />
+              <label for="ep_email">Email Address</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_phone" name="phone" type="tel" placeholder=" " required pattern="[0-9]{10}" />
+              <label for="ep_phone">Phone Number (10 digits)</label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <select id="ep_gender" name="gender" required style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="form-help">Gender (Male / Female / Other)</div>
+            </div>
+            <div class="form-group">
+              <input id="ep_city" name="city" type="text" placeholder=" " required />
+              <label for="ep_city">City / Location</label>
+            </div>
+          </div>
+
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_photo" name="photo" type="file" accept="image/*" />
+              <div class="form-help">Profile Photo (optional)</div>
+              <div class="preview-row">
+                <img id="ep_photoPreview" class="avatar-preview" alt="Profile photo preview" />
+                <span class="muted" id="ep_photoMeta"></span>
+              </div>
+            </div>
+          </div>
+          <div class="form-error" id="ep_basicError" style="display:none;"></div>
+        </div>
+
+        <div class="form-section">
+          <h3>2. Education 🎓</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_college" name="college" type="text" placeholder=" " required />
+              <label for="ep_college">College / University Name</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_degree" name="degree" type="text" placeholder=" " required />
+              <label for="ep_degree">Degree (B.Tech / BCA / B.Sc / etc.)</label>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_branch" name="branch" type="text" placeholder=" " required />
+              <label for="ep_branch">Branch / Specialization</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_gradYear" name="gradYear" type="number" placeholder=" " required min="2000" max="2100" />
+              <label for="ep_gradYear">Year of Graduation</label>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_cgpa" name="cgpa" type="text" placeholder=" " required />
+              <label for="ep_cgpa">CGPA / Percentage</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>3. Skills 💻</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_primarySkills" name="primarySkills" type="text" placeholder=" " required />
+              <label for="ep_primarySkills">Primary Skills (C, Java, Python, etc.)</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_secondarySkills" name="secondarySkills" type="text" placeholder=" " required />
+              <label for="ep_secondarySkills">Secondary Skills (HTML, CSS, JavaScript, etc.)</label>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_tools" name="tools" type="text" placeholder=" " required />
+              <label for="ep_tools">Tools / Technologies (Git, Figma, VS Code, etc.)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>4. Projects 🚀</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_projectTitle" name="projectTitle" type="text" placeholder=" " required />
+              <label for="ep_projectTitle">Project Title</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_projectTech" name="projectTech" type="text" placeholder=" " required />
+              <label for="ep_projectTech">Technologies Used</label>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_projectLink" name="projectLink" type="url" placeholder=" " />
+              <label for="ep_projectLink">Project Link (GitHub / Live Website)</label>
+              <div class="form-help">Optional, but recommended.</div>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <textarea id="ep_projectDesc" name="projectDesc" rows="4" placeholder=" " required style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;resize:vertical;"></textarea>
+              <div class="form-help">Project Description</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>5. Experience (Optional) 📂</h3>
+          <div class="form-grid one">
+            <div class="form-group">
+              <textarea id="ep_internship" name="internship" rows="3" placeholder=" " style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;resize:vertical;"></textarea>
+              <div class="form-help">Internship Experience</div>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <textarea id="ep_workExp" name="workExp" rows="3" placeholder=" " style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;resize:vertical;"></textarea>
+              <div class="form-help">Work Experience (if any)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>6. Career Preferences 🎯</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <select id="ep_role" name="interestedRole" required style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;">
+                <option value="">Interested Role</option>
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack Developer</option>
+                <option>AI / Data Science</option>
+                <option>UI/UX Designer</option>
+              </select>
+              <div class="form-help">Interested Role</div>
+            </div>
+            <div class="form-group">
+              <select id="ep_workType" name="workType" required style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;">
+                <option value="">Preferred Work Type</option>
+                <option>Internship</option>
+                <option>Full Time</option>
+                <option>Remote</option>
+              </select>
+              <div class="form-help">Preferred Work Type</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>7. Professional Links 🔗</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <input id="ep_linkedin" name="linkedin" type="url" placeholder=" " />
+              <label for="ep_linkedin">LinkedIn Profile</label>
+            </div>
+            <div class="form-group">
+              <input id="ep_github" name="github" type="url" placeholder=" " />
+              <label for="ep_github">GitHub Profile</label>
+            </div>
+          </div>
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_portfolio" name="portfolio" type="url" placeholder=" " />
+              <label for="ep_portfolio">Portfolio Website</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>8. Resume Upload 📄</h3>
+          <div class="form-grid one">
+            <div class="form-group">
+              <input id="ep_resume" name="resume" type="file" accept="application/pdf,.pdf" />
+              <div class="form-help">Upload Resume (PDF)</div>
+              <div class="form-error" id="ep_resumeError" style="display:none;"></div>
+              <div class="form-help" id="ep_resumeMeta"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>9. Short Bio ✍</h3>
+          <div class="form-grid one">
+            <div class="form-group">
+              <textarea id="ep_bio" name="bio" rows="3" placeholder=" " required style="width:100%;padding:1rem;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);color:var(--text-primary);font-family:inherit;resize:vertical;"></textarea>
+              <div class="form-help">Tell us about yourself in 2–3 lines</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-actions" style="margin-top:1.5rem;">
+          <button class="btn-ghost" type="button" onclick="closeEnhanceProfile()">Cancel</button>
+          <button class="btn-primary" type="submit">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
